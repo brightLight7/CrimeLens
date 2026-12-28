@@ -13,3 +13,14 @@ print(len(data))
 print(data[0])
 print(type(data[0]))
 print(data[0].keys())
+
+print(data[0]["category"])
+print(data[0]["location"]["latitude"])
+print(data[0]["location"]["street"]["name"])
+print(data[0]["outcome_status"])
+
+for crime in data:
+    print(crime["category"])
+    print(crime["location"]["latitude"])
+    print(crime["location"]["street"]["name"])
+    print(crime["outcome_status"])
