@@ -8,19 +8,31 @@ print(response.status_code)
 #print(response.text)
 data = response.json()
 typeOfData = type(data)
-print(typeOfData)
-print(len(data))
-print(data[0])
-print(type(data[0]))
-print(data[0].keys())
+# print(typeOfData)
+# print(len(data))
+# print(data[0])
+# print(type(data[0]))
+# print(data[0].keys())
 
-print(data[0]["category"])
-print(data[0]["location"]["latitude"])
-print(data[0]["location"]["street"]["name"])
-print(data[0]["outcome_status"])
+# print(data[0]["category"])
+# print(data[0]["location"]["latitude"])
+# print(data[0]["location"]["street"]["name"])
+# print(data[0]["outcome_status"])
 
+transformed_records = []
 for crime in data:
-    print(crime["category"])
-    print(crime["location"]["latitude"])
-    print(crime["location"]["street"]["name"])
-    print(crime["outcome_status"])
+    transformed_crime = {
+        "id": crime["id"],
+        "category": crime["category"],
+        "month": crime["month"],
+        "latitude": float(crime["location"]["latitude"]),
+        "longitude": float(crime["location"]["longitude"]),
+        "street_name": crime["location"]["street"]["name"],
+        "outcome_status":crime["outcome_status"]
+
+    }
+
+    transformed_records.append(transformed_crime)
+
+print(transformed_records[0])
+print(len(transformed_records))
