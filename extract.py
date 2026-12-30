@@ -20,19 +20,32 @@ typeOfData = type(data)
 # print(data[0]["outcome_status"])
 
 transformed_records = []
+rejected_records = []
+
 for crime in data:
-    transformed_crime = {
-        "id": crime["id"],
-        "category": crime["category"],
-        "month": crime["month"],
-        "latitude": float(crime["location"]["latitude"]),
-        "longitude": float(crime["location"]["longitude"]),
-        "street_name": crime["location"]["street"]["name"],
-        "outcome_status":crime["outcome_status"]
+    try:
+        transformed_crime = {
+            "id": crime["id"],
+            "category": crime["category"],
+            "month": crime["month"],
+            "latitude": float(crime["location"]["latitude"]),
+            "longitude": float(crime["location"]["longitude"]),
+            "street_name": crime["location"]["street"]["name"],
+            "outcome_status":crime["outcome_status"]
+        }
+        transformed_records.append(transformed_crime)
+    except ValueError:
+       rejected_records.append(crime) 
+    except KeyError:
+        rejected_records.append(crime)
+    except TypeError:
+        rejected_records.append(crime)
 
-    }
-
-    transformed_records.append(transformed_crime)
+    
 
 print(transformed_records[0])
 print(len(transformed_records))
+
+print("Extracted records: ", len(data))
+print("Transformed records: "+str(len(transformed_records)))
+print("Rejected records:",len(rejected_records))
